@@ -1,2 +1,73 @@
-# pms
-A project management system that includes some ERP functions and MES functions
+# 汽车配件项目管理系统
+
+汽车配件全生命周期项目管理系统，从研发到量产交付全流程管理，符合 APQP 标准。
+
+## 功能模块
+
+- 📊 **仪表盘** - 项目统计、任务进度、逾期提醒
+- 📋 **项目管理** - CRUD、搜索筛选、进度跟踪
+- 🔄 **阶段管理** - 标准 APQP 七阶段（概念设计 → 详细设计 → 样件试制 → 试验验证 → 小批量试产 → 量产准备 → 量产交付）一键初始化
+- ✅ **任务管理** - 任务创建、分配、按阶段分类、状态流转
+- 🎯 **里程碑** - 关键节点跟踪、日期管理
+- 🏭 **供应商管理** - 供应商档案维护、项目关联管理
+- 📄 **文档管理** - 版本管理、类型分类（DFMEA/PFMEA/BOM/控制计划等）
+- ✅ **质量检查** - 来料/过程/最终/出货检验记录
+- 🐛 **问题管理** - 问题跟踪、严重性分级、解决状态
+
+## 技术栈
+
+**后端:**
+- Node.js + Express
+- SQLite (better-sqlite3)
+- CORS enabled
+
+**前端:**
+- React + TypeScript + Vite
+- Tailwind CSS
+- React Router
+- 响应式设计
+
+## 启动项目
+
+### 启动后端
+```bash
+cd server
+npm install
+npm start
+# 服务运行在 http://localhost:3001
+```
+
+### 启动前端
+```bash
+cd client
+npm install
+npm run dev
+# 前端运行在 http://localhost:5173
+```
+
+## 数据库结构
+
+使用 SQLite 本地数据库，首次运行自动创建表结构：
+- `projects` - 项目主表
+- `phases` - 项目阶段（按顺序）
+- `tasks` - 任务
+- `milestones` - 里程碑
+- `suppliers` - 供应商基础信息
+- `project_suppliers` - 项目-供应商关联表
+- `documents` - 项目文档
+- `quality_checks` - 质量检查项
+- `issues` - 问题跟踪
+
+## 流程说明
+
+1. 创建项目 → 填写基本信息
+2. 进入项目详情 → 初始化标准 APQP 阶段
+3. 按阶段推进工作，更新阶段状态
+4. 在各阶段下创建对应任务
+5. 添加里程碑节点
+6. 关联项目相关供应商
+7. 上传项目相关文档
+8. 记录各环节质量检查结果
+9. 跟踪问题直至解决
+
+系统覆盖了汽车配件从研发立项到量产交付的全流程管理需求。
