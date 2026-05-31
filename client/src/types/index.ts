@@ -225,8 +225,8 @@ export interface ApiError {
 
 export interface LoginResponse {
   user: User;
-  access_token: string;
-  refresh_token: string;
+  accessToken: string;
+  refreshToken: string;
 }
 
 export interface ProjectStats {

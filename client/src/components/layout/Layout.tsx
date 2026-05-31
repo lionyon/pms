@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 import type { UserRole } from '../../types';
@@ -181,6 +181,13 @@ export function Layout() {
 
 export function ProtectedRoute({ requiredRoles }: { requiredRoles?: UserRole[] }) {
   const { isAuthenticated, isLoading, hasRole } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isAuthenticated && !isLoading) {
+      navigate('/auth/login');
+    }
+  }, [isAuthenticated, isLoading, navigate]);
 
   if (isLoading) {
     return (
@@ -194,7 +201,6 @@ export function ProtectedRoute({ requiredRoles }: { requiredRoles?: UserRole[] }
   }
 
   if (!isAuthenticated) {
-    window.location.href = '/auth/login';
     return null;
   }
 

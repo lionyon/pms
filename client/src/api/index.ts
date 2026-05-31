@@ -30,7 +30,7 @@ export const authApi = {
     department?: string;
   }) => api.post<LoginResponse>('/auth/register', data),
 
-  refreshToken: (data: { refresh_token: string }) =>
+  refreshToken: (data: { refreshToken: string }) =>
     api.post<LoginResponse>('/auth/refresh', data),
 
   logout: () => api.post('/auth/logout'),

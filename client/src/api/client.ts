@@ -31,12 +31,12 @@ async function refreshAccessToken(): Promise<string | null> {
     const res = await fetch(`${BASE_URL}/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: refresh }),
+      body: JSON.stringify({ refreshToken: refresh }),
     });
     const json = await res.json();
     if (json.success && json.data) {
-      setTokens(json.data.access_token, json.data.refresh_token);
-      return json.data.access_token;
+      setTokens(json.data.accessToken, json.data.refreshToken);
+      return json.data.accessToken;
     }
     clearTokens();
     return null;

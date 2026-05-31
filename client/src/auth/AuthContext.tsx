@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (username: string, password: string) => {
       const res = await authApi.login({ username, password });
       const data = res.data as LoginResponse;
-      setTokens(data.access_token, data.refresh_token);
+      setTokens(data.accessToken, data.refreshToken);
       setAuth(data.user);
     },
     [setAuth]
@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }) => {
       const res = await authApi.register(data);
       const loginData = res.data as LoginResponse;
-      setTokens(loginData.access_token, loginData.refresh_token);
+      setTokens(loginData.accessToken, loginData.refreshToken);
       setAuth(loginData.user);
     },
     [setAuth]
