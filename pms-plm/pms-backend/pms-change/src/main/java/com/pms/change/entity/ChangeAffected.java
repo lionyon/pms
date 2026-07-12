@@ -1,0 +1,31 @@
+package com.pms.change.entity;
+
+import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@TableName("pms_change_affected")
+public class ChangeAffected {
+
+    @TableId(type = IdType.ASSIGN_ID)
+    private Long id;
+
+    private Long changeId;
+    private String affectedType;
+    private String affectedCode;
+    private String affectedName;
+    private String affectLevel;
+    private String beforeValue;
+    private String afterValue;
+
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
+
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private LocalDateTime updateTime;
+
+    @TableLogic
+    private Integer deleted;
+}

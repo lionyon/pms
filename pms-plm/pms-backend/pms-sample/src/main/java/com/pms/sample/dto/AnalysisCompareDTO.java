@@ -1,0 +1,13 @@
+package com.pms.sample.dto;
+
+import lombok.Data;
+import javax.validation.constraints.NotEmpty;
+import java.util.List;
+
+@Data
+public class AnalysisCompareDTO {
+    @NotEmpty(message = "比较样件ID列表不能为空")
+    private List<Long> sampleIds;
+    private Long configId;
+    private String compareType;
+}

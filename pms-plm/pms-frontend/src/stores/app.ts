@@ -1,0 +1,18 @@
+import { defineStore } from 'pinia'
+import { ref } from 'vue'
+
+export const useAppStore = defineStore('app', () => {
+  const sidebarCollapsed = ref(false)
+  const activeMenu = ref('')
+  const breadcrumbs = ref<any[]>([])
+
+  function toggleSidebar() {
+    sidebarCollapsed.value = !sidebarCollapsed.value
+  }
+
+  function setActiveMenu(menu: string) {
+    activeMenu.value = menu
+  }
+
+  return { sidebarCollapsed, activeMenu, breadcrumbs, toggleSidebar, setActiveMenu }
+})
